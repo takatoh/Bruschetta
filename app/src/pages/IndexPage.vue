@@ -66,7 +66,7 @@ import { ref } from 'vue'
 import BookListingItem from 'components/BookListingItem.vue'
 import BookAddingDialog from 'src/components/BookAddingDialog.vue'
 import PageNavi from 'src/components/PageNavi.vue'
-import { apiRoot } from 'boot/ezglobals'
+import { buildApiUrl } from 'src/utils/api'
 import { onBeforeRouteUpdate, useRouter } from 'vue-router'
 
 const PER_PAGE = 20
@@ -88,17 +88,15 @@ const searchText = ref('')
 const getBooks = async (page = 1) => {
   const limit = PER_PAGE
   const offset = PER_PAGE * (page - 1)
-  const params = new URLSearchParams()
-  params.append('reverse', 'true')
-  params.append('limit', limit)
-  params.append('offset', offset)
-  let url = ''
-  if (searchText.value.length > 0) {
-    params.append('both', searchText.value)
-    url = `${apiRoot}/books/search?${params}`
-  } else {
-    url = `${apiRoot}/books?${params}`
+  const params = {
+    reverse: true,
+    limit,
+    offset,
   }
+  if (searchText.value.length > 0) {
+    params.both = searchText.value
+  }
+  const url = buildApiUrl({ path: '/books', params })
   await fetch(url)
     .then((response) => response.json())
     .then((result) => {
@@ -141,7 +139,7 @@ const openAddingDialog = () => {
 
 const addBook = async (e) => {
   console.log(e)
-  const url = `${apiRoot}/books`
+  const url = buildApiUrl({ path: '/books' })
   await fetch(url, {
     method: 'POST',
     headers: {
