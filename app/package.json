@@ -31,7 +31,7 @@
     "prettier": "^3.8.1",
     "@quasar/app-vite": "^2.6.0",
     "autoprefixer": "^10.4.23",
-    "postcss": "^8.5.12"
+    "postcss": "^8.5.35"
   },
   "engines": {
     "node": "^28 || ^26 || ^24 || ^22 || ^20",
