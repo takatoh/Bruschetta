@@ -183,7 +183,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { apiRoot } from 'boot/ezglobals'
+import { buildApiUrl } from 'src/utils/api'
 import BookEditingDialog from 'components/BookEditingDialog.vue'
 import AddingDialog from 'components/AddingDialog.vue'
 import ConfirmDialog from 'components/ConfirmDialog.vue'
@@ -227,7 +227,7 @@ const titleWithVolume = computed(() => {
 })
 
 const getBookDetails = async (bookId) => {
-  const url = `${apiRoot}/books/${bookId}`
+  const url = buildApiUrl({ path: `/books/${bookId}` })
   await fetch(url)
     .then((response) => response.json())
     .then((result) => (book.value = result.books[0]))
@@ -242,7 +242,7 @@ const openEditingDialog = () => {
 
 const updateBook = async (e) => {
   console.log(e)
-  const url = `${apiRoot}/books/${e.id}`
+  const url = buildApiUrl({ path: `/books/${e.id}` })
   await fetch(url, {
     method: 'PUT',
     headers: {
@@ -274,7 +274,7 @@ const openDeleteConfirmDialog = () => {
 
 const deleteBook = async () => {
   console.log(`Delete the book: ${book.value.title}`)
-  const url = `${apiRoot}/books/${book.value.id}`
+  const url = buildApiUrl({ path: `/books/${book.value.id}` })
   await fetch(url, {
     method: 'DELETE',
   })
@@ -303,7 +303,7 @@ const openCoverartDialog = () => {
 
 const uploadCoverart = async () => {
   console.log('upload coverart')
-  const url = `${apiRoot}/coverarts/${book.value.id}`
+  const url = buildApiUrl({ path: `/coverarts/${book.value.id}` })
   const formData = new FormData()
   formData.append('file', coverartNew.value)
   await fetch(url, {
@@ -330,7 +330,7 @@ const cancelCoverart = () => {
 // Delete coverart
 const deleteCoverart = async () => {
   console.log('Delete coverart')
-  const url = `${apiRoot}/coverarts/${book.value.id}`
+  const url = buildApiUrl({ path: `/coverarts/${book.value.id}` })
   await fetch(url, { method: 'DELETE' })
     .then((response) => {
       if (response.ok) {

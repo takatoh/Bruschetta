@@ -31,7 +31,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { apiRoot } from 'boot/ezglobals'
+import { buildApiUrl } from 'src/utils/api'
 import AddingDialog from 'src/components/AddingDialog.vue'
 
 const formats = ref([])
@@ -44,7 +44,7 @@ const formatColumns = [
 ]
 
 const getFormats = async () => {
-  const url = `${apiRoot}/formats`
+  const url = buildApiUrl({ path: '/formats' })
   await fetch(url)
     .then((response) => response.json())
     .then((result) => (formats.value = result.formats))
@@ -56,7 +56,7 @@ const openDialog = () => {
 
 const addFormat = async () => {
   console.log(`Add a new format: ${formatNew.value}`)
-  const url = `${apiRoot}/formats`
+  const url = buildApiUrl({ path: '/formats' })
   await fetch(url, {
     method: 'POST',
     headers: {

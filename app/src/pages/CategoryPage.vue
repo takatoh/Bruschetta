@@ -31,7 +31,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { apiRoot } from 'boot/ezglobals'
+import { buildApiUrl } from 'src/utils/api'
 import AddingDialog from 'src/components/AddingDialog.vue'
 
 const categories = ref([])
@@ -44,7 +44,7 @@ const categoryColumns = [
 ]
 
 const getCategories = async () => {
-  const url = `${apiRoot}/categories`
+  const url = buildApiUrl({ path: '/categories' })
   await fetch(url)
     .then((response) => response.json())
     .then((result) => (categories.value = result.categories))
@@ -56,7 +56,7 @@ const openDialog = () => {
 
 const addCategory = async () => {
   console.log(`Add a new category: ${categoryNew.value}`)
-  const url = `${apiRoot}/categories`
+  const url = buildApiUrl({ path: '/categories' })
   await fetch(url, {
     method: 'POST',
     headers: {
