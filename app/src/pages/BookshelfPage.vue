@@ -37,7 +37,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { apiRoot } from 'boot/ezglobals'
+import { buildApiUrl } from 'src/utils/api'
 import AddingDialog from 'src/components/AddingDialog.vue'
 
 const bookshelves = ref([])
@@ -52,7 +52,7 @@ const bookshelfColumns = [
 ]
 
 const getBookshelves = async () => {
-  const url = `${apiRoot}/bookshelves`
+  const url = buildApiUrl({ path: '/bookshelves' })
   await fetch(url)
     .then((response) => response.json())
     .then((result) => (bookshelves.value = result.bookshelves))
@@ -64,7 +64,7 @@ const openDialog = () => {
 
 const addBookshelf = async () => {
   console.log(`Add a new bookshelf: ${bookshelfNewName.value}`)
-  const url = `${apiRoot}/bookshelves`
+  const url = buildApiUrl({ path: '/bookshelves' })
   await fetch(url, {
     method: 'POST',
     headers: {
