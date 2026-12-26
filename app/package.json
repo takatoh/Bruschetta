@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@quasar/extras": "^1.18.0",
-    "quasar": "^2.19.3",
+    "quasar": "^2.37.0",
     "vue": "3.5.48",
     "vue-router": "^4.6.4"
   },
