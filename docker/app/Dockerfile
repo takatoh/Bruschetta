@@ -3,7 +3,7 @@ FROM node:24 AS builder
 RUN git clone https://github.com/takatoh/bruschetta.git
 
 WORKDIR /bruschetta/app
-COPY files/.env.prod .
+COPY files/.env .
 RUN npm install
 RUN npm run build
 
