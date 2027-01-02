@@ -37,8 +37,8 @@
 
 <script setup>
 import { ref } from 'vue'
-import { buildApiUrl } from 'src/utils/api'
-import AddingDialog from 'src/components/AddingDialog.vue'
+import { buildApiUrl } from '@/utils/api'
+import AddingDialog from '@/components/AddingDialog.vue'
 
 const bookshelves = ref([])
 const dialogOpen = ref(false)

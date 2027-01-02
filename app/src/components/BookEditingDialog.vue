@@ -51,7 +51,7 @@
 
 <script setup>
 import { ref, watch } from 'vue'
-import { apiRoot } from 'boot/ezglobals'
+import { apiRoot } from '@/boot/ezglobals'
 
 const props = defineProps({
   label: {
