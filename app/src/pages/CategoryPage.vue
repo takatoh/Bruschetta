@@ -31,7 +31,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { buildApiUrl } from '@/src/utils/api'
+import { buildApiUrl } from '@/utils/api'
 import AddingDialog from '@/components/AddingDialog.vue'
 
 const categories = ref([])

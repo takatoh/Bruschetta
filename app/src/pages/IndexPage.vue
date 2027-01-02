@@ -63,10 +63,10 @@
 
 <script setup>
 import { ref } from 'vue'
-import BookListingItem from '@/src/components/BookListingItem.vue'
-import BookAddingDialog from '@/src/components/BookAddingDialog.vue'
-import PageNavi from '@/src/components/PageNavi.vue'
-import { buildApiUrl } from '@/src/utils/api'
+import BookListingItem from '@/components/BookListingItem.vue'
+import BookAddingDialog from '@/components/BookAddingDialog.vue'
+import PageNavi from '@/components/PageNavi.vue'
+import { buildApiUrl } from '@/utils/api'
 import { onBeforeRouteUpdate, useRouter } from 'vue-router'
 
 const PER_PAGE = 20
