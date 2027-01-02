@@ -8,7 +8,7 @@ RUN npm install
 RUN npm run build
 
 
-FROM nginx:1.29.3
+FROM nginx:1.31
 
 COPY --from=builder /bruschetta/app/dist/spa/ /usr/share/nginx/html/
 
