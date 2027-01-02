@@ -3,7 +3,7 @@
     <q-header bordered>
       <div class="bg-teal-9 q-px-xl q-py-sm">
         <q-toolbar>
-          <q-toolbar-title class="text-center"> {{ $APP_NAME }} </q-toolbar-title>
+          <q-toolbar-title class="text-center"> {{ APP_NAME }} </q-toolbar-title>
         </q-toolbar>
       </div>
       <div>
@@ -23,12 +23,14 @@
     <q-footer bordered class="bg-teal text-white q-px-xl q-py-sm text-center">
       <q-toolbar>
         <q-space></q-space>
-        <span class="q-px-sm">{{ $PROJECT_NAME }}</span>
-        <q-badge class="bg-white text-teal q-px-sm">{{ $PROJECT_VERSION }}</q-badge>
+        <span class="q-px-sm">{{ PROJECT_NAME }}</span>
+        <q-badge class="bg-white text-teal q-px-sm">{{ PROJECT_VERSION }}</q-badge>
         <q-space></q-space>
       </q-toolbar>
     </q-footer>
   </q-layout>
 </template>
 
-<script setup></script>
+<script setup>
+import { APP_NAME, PROJECT_NAME, PROJECT_VERSION } from '@/boot/ezglobals'
+</script>

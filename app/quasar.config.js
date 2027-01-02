@@ -32,8 +32,6 @@ export default defineConfig((ctx) => {
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#build
     build: {
-      vueOptionsAPI: true,
-
       env: {
         file: ['.env', ctx.dev ? '.env.development' : '.env.production'],
       },
