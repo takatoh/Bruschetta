@@ -31,8 +31,8 @@
 
 <script setup>
 import { ref } from 'vue'
-import { buildApiUrl } from 'src/utils/api'
-import AddingDialog from 'src/components/AddingDialog.vue'
+import { buildApiUrl } from '@/src/utils/api'
+import AddingDialog from '@/src/components/AddingDialog.vue'
 
 const formats = ref([])
 const dialogOpen = ref(false)

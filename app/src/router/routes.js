@@ -1,23 +1,31 @@
 const routes = [
   {
     path: '/',
-    component: () => import('layouts/MainLayout.vue'),
+    component: () => import('@/layouts/MainLayout.vue'),
     children: [
       { path: '', redirect: { name: 'books' } },
       {
         path: 'books',
         name: 'books',
-        component: () => import('pages/IndexPage.vue'),
+        component: () => import('@/pages/IndexPage.vue'),
         props: (route) => ({ page: Number(route.query.page) }),
       },
-      { path: 'categories', name: 'categories', component: () => import('pages/CategoryPage.vue') },
-      { path: 'formats', name: 'formats', component: () => import('pages/FormatPage.vue') },
+      {
+        path: 'categories',
+        name: 'categories',
+        component: () => import('@/pages/CategoryPage.vue'),
+      },
+      { path: 'formats', name: 'formats', component: () => import('@/pages/FormatPage.vue') },
       {
         path: 'bookshelves',
         name: 'bookshelves',
-        component: () => import('pages/BookshelfPage.vue'),
+        component: () => import('@/pages/BookshelfPage.vue'),
       },
-      { path: 'book/:bookId', component: () => import('pages/BookDetailPage.vue'), props: true },
+      {
+        path: 'book/:bookId',
+        component: () => import('@/pages/BookDetailPage.vue'),
+        props: true,
+      },
     ],
   },
 
@@ -25,7 +33,7 @@ const routes = [
   // but you can also remove it
   {
     path: '/:catchAll(.*)*',
-    component: () => import('pages/ErrorNotFound.vue'),
+    component: () => import('@/pages/ErrorNotFound.vue'),
   },
 ]
 

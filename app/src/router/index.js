@@ -1,6 +1,6 @@
 import { defineRouter } from '#q-app'
 import { createRouter, createMemoryHistory, createWebHistory } from 'vue-router'
-import routes from './routes'
+import routes from '@/router/routes'
 
 /*
  * If not building with SSR mode, you can

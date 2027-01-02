@@ -183,10 +183,10 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { buildApiUrl } from 'src/utils/api'
-import BookEditingDialog from 'components/BookEditingDialog.vue'
-import AddingDialog from 'components/AddingDialog.vue'
-import ConfirmDialog from 'components/ConfirmDialog.vue'
+import { buildApiUrl } from '@/utils/api'
+import BookEditingDialog from '@/components/BookEditingDialog.vue'
+import AddingDialog from '@/components/AddingDialog.vue'
+import ConfirmDialog from '@/components/ConfirmDialog.vue'
 
 const props = defineProps({
   bookId: {
